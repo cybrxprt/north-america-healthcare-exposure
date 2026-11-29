@@ -1,0 +1,804 @@
+{
+  "status": "ok",
+  "title": "North America Healthcare Perimeter Exposure Snapshot",
+  "edition": "November 2026",
+  "generated_at": "2026-11-29T18:23:25+00:00",
+  "data_pulled_at": "2026-11-29",
+  "methodology": "Strictly passive Shodan /shodan/host/count aggregate telemetry. Zero active probing, zero host banners stored, zero victim IPs or facility names disclosed.",
+  "sources": [
+    "Shodan passive internet index (/shodan/host/count)"
+  ],
+  "totals": {
+    "north_america_services": 3562,
+    "united_states_services": 3394,
+    "canada_services": 168,
+    "us_share_pct": 95.3,
+    "ca_share_pct": 4.7,
+    "plaintext_services": 2932,
+    "plaintext_share_pct": 82.3,
+    "tls_services": 630,
+    "tls_share_pct": 17.7,
+    "vuln_flagged_services": 235,
+    "dicom_total": 2497,
+    "dicom_plaintext_pct": 99.2,
+    "hl7_mllp_total": 80,
+    "mirth_total": 26
+  },
+  "by_protocol": [
+    {
+      "id": "dicom",
+      "name": "DICOM Medical Imaging (PACS)",
+      "category": "Medical Imaging",
+      "query": "dicom",
+      "description": "Services identifying as DICOM imaging servers across PACS and modality ports (104, 11112, 4242, 2761, 2762).",
+      "na_total": 2497,
+      "us_total": 2371,
+      "ca_total": 126,
+      "tls_count": 20,
+      "plaintext_count": 2477,
+      "plaintext_pct": 99.2,
+      "us_tls": 20,
+      "us_plaintext": 2351,
+      "ca_tls": 0,
+      "ca_plaintext": 126,
+      "vuln_hosts": 0,
+      "us_vuln": 0,
+      "ca_vuln": 0
+    },
+    {
+      "id": "fhir_api",
+      "name": "HL7 FHIR Clinical APIs",
+      "category": "Clinical APIs",
+      "query": "\"/fhir\" port:80,443,8080,8443",
+      "description": "Publicly reachable HTTP/HTTPS services exposing HL7 FHIR API paths across web ports.",
+      "na_total": 411,
+      "us_total": 403,
+      "ca_total": 8,
+      "tls_count": 313,
+      "plaintext_count": 98,
+      "plaintext_pct": 23.8,
+      "us_tls": 307,
+      "us_plaintext": 96,
+      "ca_tls": 6,
+      "ca_plaintext": 2,
+      "vuln_hosts": 36,
+      "us_vuln": 34,
+      "ca_vuln": 2
+    },
+    {
+      "id": "openemr",
+      "name": "OpenEMR Clinical Portals",
+      "category": "EHR Portals",
+      "query": "http.title:\"OpenEMR\" port:80,443,8080,8443",
+      "description": "Internet-facing OpenEMR electronic health record login and clinic administration interfaces.",
+      "na_total": 381,
+      "us_total": 366,
+      "ca_total": 15,
+      "tls_count": 207,
+      "plaintext_count": 174,
+      "plaintext_pct": 45.7,
+      "us_tls": 198,
+      "us_plaintext": 168,
+      "ca_tls": 9,
+      "ca_plaintext": 6,
+      "vuln_hosts": 127,
+      "us_vuln": 124,
+      "ca_vuln": 3
+    },
+    {
+      "id": "ohif_viewer",
+      "name": "OHIF Web DICOM Viewers",
+      "category": "Medical Imaging",
+      "query": "http.title:\"OHIF\" port:80,443,3000,3001,3443,8080,8443",
+      "description": "Zero-footprint Open Health Imaging Foundation (OHIF) radiology web viewer deployments reachable externally.",
+      "na_total": 150,
+      "us_total": 142,
+      "ca_total": 8,
+      "tls_count": 82,
+      "plaintext_count": 68,
+      "plaintext_pct": 45.3,
+      "us_tls": 75,
+      "us_plaintext": 67,
+      "ca_tls": 7,
+      "ca_plaintext": 1,
+      "vuln_hosts": 65,
+      "us_vuln": 63,
+      "ca_vuln": 2
+    },
+    {
+      "id": "hl7_mllp",
+      "name": "HL7 v2 MLLP Messaging (Port 2575)",
+      "category": "Clinical Messaging",
+      "query": "port:2575",
+      "description": "Minimum Lower Layer Protocol (MLLP) endpoints listening on the assigned HL7 clinical messaging port 2575.",
+      "na_total": 80,
+      "us_total": 74,
+      "ca_total": 6,
+      "tls_count": 0,
+      "plaintext_count": 80,
+      "plaintext_pct": 100.0,
+      "us_tls": 0,
+      "us_plaintext": 74,
+      "ca_tls": 0,
+      "ca_plaintext": 6,
+      "vuln_hosts": 1,
+      "us_vuln": 1,
+      "ca_vuln": 0
+    },
+    {
+      "id": "mirth_connect",
+      "name": "Mirth Connect Integration Engines",
+      "category": "Clinical Messaging",
+      "query": "\"Mirth Connect\"",
+      "description": "NextGen / Mirth Connect healthcare interface engines routing HL7, FHIR, and clinical laboratory feeds.",
+      "na_total": 26,
+      "us_total": 23,
+      "ca_total": 3,
+      "tls_count": 0,
+      "plaintext_count": 26,
+      "plaintext_pct": 100.0,
+      "us_tls": 0,
+      "us_plaintext": 23,
+      "ca_tls": 0,
+      "ca_plaintext": 3,
+      "vuln_hosts": 0,
+      "us_vuln": 0,
+      "ca_vuln": 0
+    },
+    {
+      "id": "orthanc_pacs",
+      "name": "Orthanc PACS Web Consoles",
+      "category": "Medical Imaging",
+      "query": "http.title:\"Orthanc\" port:80,443,8042,8043,8080",
+      "description": "Orthanc lightweight PACS administration consoles and DICOMweb interfaces indexed on public IPs.",
+      "na_total": 17,
+      "us_total": 15,
+      "ca_total": 2,
+      "tls_count": 8,
+      "plaintext_count": 9,
+      "plaintext_pct": 52.9,
+      "us_tls": 8,
+      "us_plaintext": 7,
+      "ca_tls": 0,
+      "ca_plaintext": 2,
+      "vuln_hosts": 6,
+      "us_vuln": 6,
+      "ca_vuln": 0
+    }
+  ],
+  "by_category": [
+    {
+      "name": "Medical Imaging",
+      "count": 2664,
+      "pct": 74.8
+    },
+    {
+      "name": "Clinical APIs",
+      "count": 411,
+      "pct": 11.5
+    },
+    {
+      "name": "EHR Portals",
+      "count": 381,
+      "pct": 10.7
+    },
+    {
+      "name": "Clinical Messaging",
+      "count": 106,
+      "pct": 3.0
+    }
+  ],
+  "united_states": {
+    "total_services": 3394,
+    "top_regions": [
+      {
+        "code": "VA",
+        "name": "Virginia",
+        "count": 927
+      },
+      {
+        "code": "TX",
+        "name": "Texas",
+        "count": 459
+      },
+      {
+        "code": "CA",
+        "name": "California",
+        "count": 364
+      },
+      {
+        "code": "NY",
+        "name": "New York",
+        "count": 221
+      },
+      {
+        "code": "WA",
+        "name": "Washington",
+        "count": 180
+      },
+      {
+        "code": "OR",
+        "name": "Oregon",
+        "count": 145
+      },
+      {
+        "code": "NJ",
+        "name": "New Jersey",
+        "count": 138
+      },
+      {
+        "code": "OH",
+        "name": "Ohio",
+        "count": 132
+      },
+      {
+        "code": "IA",
+        "name": "Iowa",
+        "count": 128
+      },
+      {
+        "code": "MO",
+        "name": "Missouri",
+        "count": 93
+      },
+      {
+        "code": "GA",
+        "name": "Georgia",
+        "count": 73
+      },
+      {
+        "code": "IL",
+        "name": "Illinois",
+        "count": 67
+      }
+    ],
+    "all_regions": [
+      {
+        "code": "VA",
+        "name": "Virginia",
+        "count": 927
+      },
+      {
+        "code": "TX",
+        "name": "Texas",
+        "count": 459
+      },
+      {
+        "code": "CA",
+        "name": "California",
+        "count": 364
+      },
+      {
+        "code": "NY",
+        "name": "New York",
+        "count": 221
+      },
+      {
+        "code": "WA",
+        "name": "Washington",
+        "count": 180
+      },
+      {
+        "code": "OR",
+        "name": "Oregon",
+        "count": 145
+      },
+      {
+        "code": "NJ",
+        "name": "New Jersey",
+        "count": 138
+      },
+      {
+        "code": "OH",
+        "name": "Ohio",
+        "count": 132
+      },
+      {
+        "code": "IA",
+        "name": "Iowa",
+        "count": 128
+      },
+      {
+        "code": "MO",
+        "name": "Missouri",
+        "count": 93
+      },
+      {
+        "code": "GA",
+        "name": "Georgia",
+        "count": 73
+      },
+      {
+        "code": "IL",
+        "name": "Illinois",
+        "count": 67
+      },
+      {
+        "code": "FL",
+        "name": "Florida",
+        "count": 63
+      },
+      {
+        "code": "AZ",
+        "name": "Arizona",
+        "count": 58
+      },
+      {
+        "code": "UT",
+        "name": "Utah",
+        "count": 38
+      },
+      {
+        "code": "CO",
+        "name": "Colorado",
+        "count": 32
+      },
+      {
+        "code": "PA",
+        "name": "Pennsylvania",
+        "count": 27
+      },
+      {
+        "code": "MI",
+        "name": "Michigan",
+        "count": 25
+      },
+      {
+        "code": "SC",
+        "name": "South Carolina",
+        "count": 24
+      },
+      {
+        "code": "WV",
+        "name": "West Virginia",
+        "count": 20
+      },
+      {
+        "code": "NC",
+        "name": "North Carolina",
+        "count": 18
+      },
+      {
+        "code": "AR",
+        "name": "Arkansas",
+        "count": 17
+      },
+      {
+        "code": "NV",
+        "name": "Nevada",
+        "count": 16
+      },
+      {
+        "code": "DC",
+        "name": "District of Columbia",
+        "count": 14
+      },
+      {
+        "code": "MD",
+        "name": "Maryland",
+        "count": 11
+      },
+      {
+        "code": "MA",
+        "name": "Massachusetts",
+        "count": 11
+      },
+      {
+        "code": "KS",
+        "name": "Kansas",
+        "count": 10
+      },
+      {
+        "code": "RI",
+        "name": "Rhode Island",
+        "count": 9
+      },
+      {
+        "code": "ME",
+        "name": "Maine",
+        "count": 9
+      },
+      {
+        "code": "AL",
+        "name": "Alabama",
+        "count": 7
+      },
+      {
+        "code": "MN",
+        "name": "Minnesota",
+        "count": 7
+      },
+      {
+        "code": "IN",
+        "name": "Indiana",
+        "count": 6
+      },
+      {
+        "code": "WI",
+        "name": "Wisconsin",
+        "count": 5
+      },
+      {
+        "code": "OTHER",
+        "name": "Other US states (<3 each)",
+        "count": 6
+      }
+    ],
+    "top_ports": [
+      {
+        "port": 104,
+        "name": "104",
+        "role": "DICOM Standard (Unencrypted)",
+        "count": 1049
+      },
+      {
+        "port": 443,
+        "name": "443",
+        "role": "HTTPS Clinical Web / FHIR / EHR",
+        "count": 601
+      },
+      {
+        "port": 11112,
+        "name": "11112",
+        "role": "DICOM / PACS Alternate",
+        "count": 598
+      },
+      {
+        "port": 4242,
+        "name": "4242",
+        "role": "Orthanc DICOM Default",
+        "count": 407
+      },
+      {
+        "port": 80,
+        "name": "80",
+        "role": "Plaintext HTTP Clinical Web / FHIR / EHR",
+        "count": 285
+      },
+      {
+        "port": 2762,
+        "name": "2762",
+        "role": "DICOM over TLS",
+        "count": 126
+      },
+      {
+        "port": 2761,
+        "name": "2761",
+        "role": "DICOM ISCL Secure",
+        "count": 120
+      },
+      {
+        "port": 2575,
+        "name": "2575",
+        "role": "HL7 v2 MLLP Messaging",
+        "count": 74
+      },
+      {
+        "port": 3000,
+        "name": "3000",
+        "role": "OHIF Web Viewer Application",
+        "count": 37
+      },
+      {
+        "port": 2345,
+        "name": "2345",
+        "role": "Healthcare / Web Service Port",
+        "count": 34
+      }
+    ],
+    "network_types": [
+      {
+        "name": "Cloud & Hyperscalers",
+        "count": 1987,
+        "pct": 58.5
+      },
+      {
+        "name": "Enterprise, Hosting & Regional Networks",
+        "count": 877,
+        "pct": 25.8
+      },
+      {
+        "name": "Healthcare, Academic & Research",
+        "count": 288,
+        "pct": 8.5
+      },
+      {
+        "name": "Telecom & ISP",
+        "count": 242,
+        "pct": 7.1
+      }
+    ]
+  },
+  "canada": {
+    "total_services": 168,
+    "top_regions": [
+      {
+        "code": "ON",
+        "name": "Ontario",
+        "count": 100
+      },
+      {
+        "code": "QC",
+        "name": "Quebec",
+        "count": 57
+      },
+      {
+        "code": "AB",
+        "name": "Alberta",
+        "count": 5
+      },
+      {
+        "code": "BC",
+        "name": "British Columbia",
+        "count": 4
+      },
+      {
+        "code": "OTHER",
+        "name": "Other Canadian provinces (<3 each)",
+        "count": 2
+      }
+    ],
+    "all_regions": [
+      {
+        "code": "ON",
+        "name": "Ontario",
+        "count": 100
+      },
+      {
+        "code": "QC",
+        "name": "Quebec",
+        "count": 57
+      },
+      {
+        "code": "AB",
+        "name": "Alberta",
+        "count": 5
+      },
+      {
+        "code": "BC",
+        "name": "British Columbia",
+        "count": 4
+      },
+      {
+        "code": "OTHER",
+        "name": "Other Canadian provinces (<3 each)",
+        "count": 2
+      }
+    ],
+    "top_ports": [
+      {
+        "port": 104,
+        "name": "104",
+        "role": "DICOM Standard (Unencrypted)",
+        "count": 41
+      },
+      {
+        "port": 11112,
+        "name": "11112",
+        "role": "DICOM / PACS Alternate",
+        "count": 39
+      },
+      {
+        "port": 4242,
+        "name": "4242",
+        "role": "Orthanc DICOM Default",
+        "count": 34
+      },
+      {
+        "port": 443,
+        "name": "443",
+        "role": "HTTPS Clinical Web / FHIR / EHR",
+        "count": 22
+      },
+      {
+        "port": 80,
+        "name": "80",
+        "role": "Plaintext HTTP Clinical Web / FHIR / EHR",
+        "count": 8
+      },
+      {
+        "port": 2575,
+        "name": "2575",
+        "role": "HL7 v2 MLLP Messaging",
+        "count": 6
+      },
+      {
+        "port": 2761,
+        "name": "2761",
+        "role": "DICOM ISCL Secure",
+        "count": 4
+      },
+      {
+        "port": 2762,
+        "name": "2762",
+        "role": "DICOM over TLS",
+        "count": 4
+      },
+      {
+        "port": 2345,
+        "name": "2345",
+        "role": "Healthcare / Web Service Port",
+        "count": 3
+      },
+      {
+        "port": 3306,
+        "name": "3306",
+        "role": "Healthcare / Web Service Port",
+        "count": 1
+      }
+    ],
+    "network_types": [
+      {
+        "name": "Cloud & Hyperscalers",
+        "count": 114,
+        "pct": 67.9
+      },
+      {
+        "name": "Enterprise, Hosting & Regional Networks",
+        "count": 34,
+        "pct": 20.2
+      },
+      {
+        "name": "Telecom & ISP",
+        "count": 20,
+        "pct": 11.9
+      }
+    ]
+  },
+  "north_america": {
+    "top_ports": [
+      {
+        "port": 104,
+        "name": "104",
+        "role": "DICOM Standard (Unencrypted)",
+        "count": 1090
+      },
+      {
+        "port": 11112,
+        "name": "11112",
+        "role": "DICOM / PACS Alternate",
+        "count": 637
+      },
+      {
+        "port": 443,
+        "name": "443",
+        "role": "HTTPS Clinical Web / FHIR / EHR",
+        "count": 623
+      },
+      {
+        "port": 4242,
+        "name": "4242",
+        "role": "Orthanc DICOM Default",
+        "count": 441
+      },
+      {
+        "port": 80,
+        "name": "80",
+        "role": "Plaintext HTTP Clinical Web / FHIR / EHR",
+        "count": 293
+      },
+      {
+        "port": 2762,
+        "name": "2762",
+        "role": "DICOM over TLS",
+        "count": 130
+      },
+      {
+        "port": 2761,
+        "name": "2761",
+        "role": "DICOM ISCL Secure",
+        "count": 124
+      },
+      {
+        "port": 2575,
+        "name": "2575",
+        "role": "HL7 v2 MLLP Messaging",
+        "count": 80
+      },
+      {
+        "port": 3000,
+        "name": "3000",
+        "role": "OHIF Web Viewer Application",
+        "count": 38
+      },
+      {
+        "port": 2345,
+        "name": "2345",
+        "role": "Healthcare / Web Service Port",
+        "count": 37
+      }
+    ],
+    "network_types": [
+      {
+        "name": "Cloud & Hyperscalers",
+        "count": 2101,
+        "pct": 59.0
+      },
+      {
+        "name": "Enterprise, Hosting & Regional Networks",
+        "count": 911,
+        "pct": 25.6
+      },
+      {
+        "name": "Healthcare, Academic & Research",
+        "count": 288,
+        "pct": 8.1
+      },
+      {
+        "name": "Telecom & ISP",
+        "count": 262,
+        "pct": 7.4
+      }
+    ],
+    "top_cves": [
+      {
+        "cve": "cve-2007-4723",
+        "name": "cve-2007-4723",
+        "count": 136
+      },
+      {
+        "cve": "cve-2009-0796",
+        "name": "cve-2009-0796",
+        "count": 136
+      },
+      {
+        "cve": "cve-2009-2299",
+        "name": "cve-2009-2299",
+        "count": 136
+      },
+      {
+        "cve": "cve-2011-1176",
+        "name": "cve-2011-1176",
+        "count": 136
+      },
+      {
+        "cve": "cve-2011-2688",
+        "name": "cve-2011-2688",
+        "count": 135
+      },
+      {
+        "cve": "cve-2012-3526",
+        "name": "cve-2012-3526",
+        "count": 135
+      },
+      {
+        "cve": "cve-2012-4001",
+        "name": "cve-2012-4001",
+        "count": 135
+      },
+      {
+        "cve": "cve-2012-4360",
+        "name": "cve-2012-4360",
+        "count": 135
+      },
+      {
+        "cve": "cve-2013-0941",
+        "name": "cve-2013-0941",
+        "count": 135
+      },
+      {
+        "cve": "cve-2013-0942",
+        "name": "cve-2013-0942",
+        "count": 135
+      }
+    ]
+  },
+  "benchmarks": {
+    "dicom": {
+      "world": 7924,
+      "US": 2371,
+      "CA": 126,
+      "DE": 609,
+      "GB": 284,
+      "AU": 123
+    },
+    "hl7_mllp": {
+      "world": 524,
+      "US": 74,
+      "CA": 6,
+      "DE": 9,
+      "GB": 32,
+      "AU": 1
+    }
+  }
+}
